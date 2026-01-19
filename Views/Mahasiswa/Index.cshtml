@@ -1,0 +1,68 @@
+@model SekolahProject.Models.FormDetail
+@{
+    ViewData["Title"] = "Input Data Baru";
+}
+
+<div class="doodle-bg-container">
+    <div class="bg-shape shape-cross" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="bg-shape shape-circle" style="left: 30%; animation-delay: 5s;"></div>
+    <div class="bg-shape shape-triangle" style="left: 70%; animation-delay: 2s;"></div>
+    <div class="bg-shape shape-square" style="left: 90%; animation-delay: 7s;"></div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <h1 class="page-title text-center w-100">Input Data Kelulusan</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="doodle-card-wonky">
+                
+                <form asp-action="Create" method="post">
+                    
+                    <h3 class="mt-2"><span class="highlight-text">Data Mahasiswa</span></h3>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="fw-bold">Nama Lengkap</label>
+                            <input asp-for="Mahasiswa.Nama" class="doodle-input" placeholder="Misal: Parhan..." required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="fw-bold">NIM</label>
+                            <input asp-for="Mahasiswa.Nim" class="doodle-input" placeholder="Nomor Induk..." required />
+                        </div>
+                    </div>
+
+                    <div class="scribble-line"></div>
+
+                    <h3 class="mt-2"><span class="highlight-text" style="background: var(--alert-yellow);">Data Akademik</span></h3>
+                    
+                    <div class="mb-3">
+                        <label class="fw-bold">Nomor Ijazah</label>
+                        <input asp-for="FormNilai.NomorIjazah" class="doodle-input" placeholder="NO-IJZ-XXXX" required />
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <label class="fw-bold">Nilai MTK</label>
+                            <input asp-for="FormNilai.NilaiMatematika" type="number" class="doodle-input" min="0" max="100" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="fw-bold">Nilai IPA</label>
+                            <input asp-for="FormNilai.NilaiIPA" type="number" class="doodle-input" min="0" max="100" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="fw-bold">Nilai IPS</label>
+                            <input asp-for="FormNilai.NilaiIPS" type="number" class="doodle-input" min="0" max="100" />
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="doodle-btn doodle-btn-primary btn-lg">
+                            Simpan Data 💾
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
